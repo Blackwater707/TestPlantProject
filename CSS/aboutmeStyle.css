@@ -1,0 +1,41 @@
+/* ------------------------------------------------------------
+   Zero-Waste Lifestyle – About me Styles
+   Author : ?
+   ---------------------------------------------------------- */
+
+   /* Uses global theme from hompage syles, for neater CSS, previously it was untidy hence i learnt this method */
+   @import url("homepageStyle.css");   
+
+/* overide the span in hero overlay so my name in green colour and
+bolded so it can be visible */
+.hero .name-placeholder {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* square bullet points and ensures it stays in the padding*/
+.green-hacks {
+  list-style: square inside;
+  padding-left: 0.5rem;
+}
+/* this is just to add spacing between list items */
+.green-hacks li + li { margin-top: 0.4rem; }
+
+/* banner section that states "My interest and hobby" in 
+Press Start 2p font first part is for the formatting and
+colour second part is the font and letter spacing */
+.section-banner {
+  background: var(--greenLt);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.section-banner h2 {
+  color: var(--greenDk);
+  font-family: "Press Start 2p";
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+

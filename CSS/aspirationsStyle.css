@@ -1,0 +1,42 @@
+/* ---------------------------------------------------------
+   Zero-Waste Lifestyle – Aspirations Styles
+   Author :  ?
+  ---------------------------------------------------------- */
+/* Uses global theme from hompage syles */
+  @import url("homepageStyle.css"); 
+
+/* highlight goal numbers, uses a goal counter instead of 
+default numbering/bullet from list so its more efficient, padding
+ensured no white space*/
+.goal-list {
+  counter-reset: goal;
+  list-style: none;
+  padding-left: 0;
+}
+/*increment the list numbers for every item,relative position to ensure list items
+are formatted nicely  */
+.goal-list li {
+  counter-increment: goal;
+  margin-bottom: 0.6rem;
+  position: relative;
+  padding-left: 2.2rem;
+}
+/*"::before" is a pseudo class, shows number from counter, absolute position left
+ensures list items are on left side, color chosen is green */
+.goal-list li::before {
+  content: counter(goal) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--greenDk);
+}
+
+/* disc inside basically adds a bullet point , added padding to ensure
+appropriate gaps between text and bullets */
+.challenge-list {
+  list-style: disc inside;
+  padding-left: 0.5rem;
+}
+/* ensures proper vertical spacing between items (controls gap between list items) */
+.challenge-list li + li { margin-top: 0.4rem; }

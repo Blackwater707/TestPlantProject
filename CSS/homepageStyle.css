@@ -1,0 +1,335 @@
+/* ==========================================================
+   Zero-Waste Lifestyle – Homepage Styles
+   Author : ?
+   ========================================================== */
+
+/* root pseudo-class,used as global variable to ensure other pages can inherit the same colour palette
+   aesthetics & typography */
+:root {
+  /* colour palette */
+  --bg:        #f2fff2;
+  --green:     #58b84b;
+  --greenLt:   #b9e7b5;
+  --greenDk:   #1f4d25;
+
+  /* layout / aesthetics */
+  --radius:    0.75rem;
+  --shadow:    0 4px 10px rgba(0 0 0 / 15%);
+  --maxWidth:  1200px;
+
+  /* typography */
+  --fontSans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/*global reset & base, ensures consistent brower defaults & smooth
+scrolling,makes styles more predictable across different browsers by standardizing padding,
+margins, and box model behavior. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: #333;
+  font-family: var(--fontSans);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+/*header & navigation area, ensures logo and navigation bar are
+horizontally aligned, & remains visible & sticks when scrolling  */
+
+.site-header {
+  align-items: center;
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.logo {
+  aspect-ratio: 1 / 1;
+  width: 80px;
+}
+
+.site-title {
+  color: var(--greenDk);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* navigation buttons style & hover effect makes it feel dynamic (rounded rectangle buttons)*/
+.main-nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.nav-btn {
+  background: var(--greenLt);
+  border-radius: var(--radius);
+  color: #000;
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.nav-btn:hover,
+.nav-btn:focus {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/*hero section area ensures images are shown clearly on any aspect ratio*/
+.hero {
+  overflow: visible;      /* show full image */
+  position: relative;
+}
+/* i used flter for the image here to make text overlay more readable */
+.hero img {
+  filter: brightness(0.75);
+  height: auto;
+  object-fit: contain;    /* avoid cropping, ensure full image is visable*/
+  width: 100%;
+}
+
+.hero-overlay {
+  align-items: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+}
+
+.hero-overlay h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-shadow: 2px 2px 6px rgba(0 0 0 / 60%);
+}
+
+.tagline {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  margin-top: 0.5rem;
+}
+
+/*content boxes area */
+.content-box {
+  align-items: center;
+  display: flex;
+  gap: 3rem;
+  margin-inline: auto;
+  max-width: var(--maxWidth);
+  padding: 3rem 1rem;
+}
+/* creates viual seperation between sections, enchanecs readability */
+.content-box:nth-of-type(even) {
+  background: linear-gradient(135deg, #fff 0%, #edffed 100%);
+}
+
+/* ensures balance distribution of content for flexibility */
+.content-box .text  { flex: 1 1 50%; }
+.content-box .image { flex: 1 1 40%; min-width: 250px; }
+
+.content-box figure {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0;
+  overflow: hidden;
+}
+
+.content-box figcaption {
+  background: #f7f7f7;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+/* layout helpers */
+.left-text  { flex-direction: row; }          /* text L / img R */
+.right-text { flex-direction: row-reverse; }  /* img L / text R */
+.img-left   { flex-direction: row; }          /* img first      */
+
+/* circular image variant, has a effect when hovered*/
+.circle-img img {
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.circle-img img:hover { transform: scale(1.05) rotate(1deg); }
+
+/* Quote Banner area */
+.quote-banner {
+  background: #fffdeb;
+  border-left: 6px solid var(--green);
+  box-shadow: var(--shadow);
+  margin: 0 auto;
+  max-width: var(--maxWidth);
+  padding: 2rem 1.5rem;
+}
+
+.quote-banner blockquote {
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.quote-banner cite {
+  color: var(--greenDk);
+  font-weight: 600;
+}
+
+/*typography helpers, ensure consistent heading colours and readeability */
+h2 {
+  color: var(--greenDk);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  color: var(--green);
+  margin: 1.25rem 0 0.4rem;
+}
+
+ol {
+  margin-left: 1.2rem;
+  padding-left: 0.4rem;
+}
+
+ol li + li { margin-top: 0.25rem; }
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dashed;
+}
+
+/* Footer & logo area, ensures logo is tidy & formatted properly with footer */
+footer {
+  background: var(--green);
+  color: #fff;
+  margin-top: 3rem;
+  padding: 1.2rem;
+  text-align: center;
+}
+
+footer p { margin-bottom: 0.6rem; }
+
+/* footer logo section row , for responsiveness even on smaller display*/
+.footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+.footer-link { display: inline-block; }
+
+/* for every logo on the footer */
+.footer-logo {
+  background: #fff; 
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+  width: 120px;
+}
+
+.footer-logo:hover { transform: scale(1.05); }
+
+/* Floating leaf decoration for pure aesthetic has a floating effect
+where it moves when you scroll*/
+.decor-leaf {
+  animation: leafFloat 18s ease-in-out infinite;
+  opacity: 0.25;
+  pointer-events: none;
+  position: fixed;
+  width: 110px;
+  z-index: 0; /* behind main content */
+}
+
+.leaf-tl { left: 1%;  top: 6%;  transform: rotate(-15deg); }
+.leaf-tr { right: 3%; top: 14%; transform: rotate(10deg);  animation-delay: 4s; }
+.leaf-bl { left: 4%;  bottom: 10%; transform: rotate(-8deg); animation-delay: 7s; }
+.leaf-br { right: 2%; bottom: 6%;  transform: rotate(6deg);  animation-delay: 11s; }
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(12px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+
+/* waste statistics table CSS section*/
+.waste-stats-table {
+  border-collapse: collapse;
+  margin: 2rem auto;
+  text-align: center;
+  width: clamp(300px, 90%, 800px);
+  font-size: 0.95rem;
+}
+
+/* header row */
+.waste-stats-table thead th {
+  background: var(--green);          
+  color: #fff;
+  font-weight: 700;
+  padding: 0.8rem 0.5rem;
+}
+
+/* first column (row headers) 
+ensures it aligns nicely with one another*/
+.waste-stats-table tbody th {
+  background: var(--greenLt);        
+  color: var(--greenDk);
+  font-weight: 600;
+  padding: 0.8rem 0.5rem;
+  text-align: left;                  
+}
+
+/* data cells */
+.waste-stats-table td {
+  background: #eef2ee;               
+  padding: 0.8rem 0.5rem;
+}
+
+/* thin grid lines green colorr */
+.waste-stats-table th,
+.waste-stats-table td {
+  border: 1px solid var(--greenLt);
+}
+
+/*RESPONSIVE rule, ensure it looks nice on smaller display by hiding decorative leaves on very small screens */
+@media (max-width: 650px) {
+  .content-box { flex-direction: column !important; text-align: center; }
+  .decor-leaf  { display: none; }
+}
+
+
+
+
+
